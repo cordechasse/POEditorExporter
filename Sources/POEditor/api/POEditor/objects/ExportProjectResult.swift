@@ -1,6 +1,6 @@
 //
-//  File.swift
-//  
+//  ExportProjectResult.swift
+//
 //
 //  Created by Nicolas Bush on 21/02/2023.
 //
@@ -8,7 +8,7 @@
 import Foundation
 
 struct ExportProjectResult {
-    var url : URL
+    var url: URL
 }
 
-extension ExportProjectResult : Codable {}
+extension ExportProjectResult: Codable {}

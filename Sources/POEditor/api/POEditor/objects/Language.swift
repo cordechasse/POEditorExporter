@@ -5,9 +5,9 @@
 
 import Foundation
 
-struct Language  {
-    var name : String
-    var code : String
+struct Language {
+    var name: String
+    var code: String
 }
 
-extension Language : Codable { }
+extension Language: Codable {}

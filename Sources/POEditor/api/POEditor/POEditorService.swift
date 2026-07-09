@@ -4,42 +4,39 @@
 
 import Foundation
 
-enum POEditorService : Service {
-    
-    case getLanguages(configuration : POEditorConfiguration)
-    case export(configuration : POEditorConfiguration, language : String, type: ExportProjectType)
-    
+enum POEditorService: Service {
+    case getLanguages(configuration: POEditorConfiguration)
+    case export(configuration: POEditorConfiguration, language: String, type: ExportProjectType)
+
     var method: HTTPMethod {
         switch self {
             case .getLanguages:
-                return .post
+                .post
             case .export:
-                return .post
+                .post
         }
     }
-    
-    
+
     var path: String {
         switch self {
-            case .getLanguages(let configuration):
-                return "\(configuration.apiPath)/languages/list"
-            case .export(let configuration, _, _):
-                return "\(configuration.apiPath)/projects/export"
+            case let .getLanguages(configuration):
+                "\(configuration.apiPath)/languages/list"
+            case let .export(configuration, _, _):
+                "\(configuration.apiPath)/projects/export"
         }
     }
-    
-    
-    var body: ServiceBody?  {
+
+    var body: ServiceBody? {
         switch self {
-            case .getLanguages(let configuration):
-                return .formData(
+            case let .getLanguages(configuration):
+                .formData(
                     values: [
                         URLQueryItem(name: "api_token", value: configuration.apiToken),
                         URLQueryItem(name: "id", value: configuration.projectId),
                     ]
                 )
-            case .export(let configuration, let language, let type):
-                return .formData(
+            case let .export(configuration, language, type):
+                .formData(
                     values: [
                         URLQueryItem(name: "api_token", value: configuration.apiToken),
                         URLQueryItem(name: "id", value: configuration.projectId),
@@ -47,16 +44,10 @@ enum POEditorService : Service {
                         URLQueryItem(name: "type", value: type.rawValue),
                     ]
                 )
-                
-                
         }
     }
-    
-    
+
     var queryParameters: QueryParameters? {
         nil
     }
-    
-    
 }
-

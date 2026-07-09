@@ -4,16 +4,15 @@
 
 import Foundation
 
-
-struct POEditorResponse<T : Decodable> {
-    var response : ResponseInfo
-    var result : T
+struct POEditorResponse<T: Decodable> {
+    var response: ResponseInfo
+    var result: T
 }
 
-extension POEditorResponse : Decodable {}
+extension POEditorResponse: Decodable {}
 
-struct ResponseInfo : Decodable {
+struct ResponseInfo: Decodable {
     var status: String
-    var code : String
-    var message : String
+    var code: String
+    var message: String
 }

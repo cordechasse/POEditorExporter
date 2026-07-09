@@ -4,9 +4,9 @@
 
 import Foundation
 
-enum APIError : Error {
+enum APIError: Error {
     case URLGenerationFailure
-    case expectationFailed(description : String)
+    case expectationFailed(description: String)
     case serverError(urlRequest: URLRequest, statusCode: HTTPStatusCode, rawResponse: Data?)
-    case downloadFailure(description : String)
+    case downloadFailure(description: String)
 }

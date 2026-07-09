@@ -5,7 +5,7 @@
 import Foundation
 
 struct Languages {
-    var languages : [Language]
+    var languages: [Language]
 }
 
-extension Languages : Codable { }
+extension Languages: Codable {}
