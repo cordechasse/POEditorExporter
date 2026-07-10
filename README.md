@@ -192,3 +192,12 @@ L10n.welcomeTitle
 A full, ready-to-use template based on SwiftGen's default `flat-swift5`
 with this deprecation block wired in is provided at
 [`Examples/swiftgen/flat-swift5.stencil`](Examples/swiftgen/flat-swift5.stencil).
+
+### End-to-end pipeline
+
+A typical iOS workflow chains three steps: pull translations, normalize the
+placeholders into iOS-native `%@` / `%d`, then run SwiftGen with the
+template above. A generic shell script that does exactly that is provided
+at [`Examples/scripts/update_translations.sh`](Examples/scripts/update_translations.sh)
+— copy it, adjust the placeholder list to match your project, and drive it
+with the `POEDITOR_TOKEN` / `POEDITOR_PROJECT_ID` environment variables.
