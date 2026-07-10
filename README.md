@@ -169,9 +169,9 @@ swift test
 
 The metadata written above each entry is plain Stencil-friendly text, so any
 [SwiftGen](https://github.com/SwiftGen/SwiftGen) template can lift it into
-the generated Swift code. Drop the snippet below into your custom `strings`
-stencil, right before emitting the accessor for `string`, to turn each
-`@deprecated: MAJOR.MINOR` line into a proper Swift availability attribute:
+the generated Swift code. The key fragment — dropped right before emitting
+each string accessor — turns every `@deprecated: MAJOR.MINOR` line into a
+proper Swift availability attribute:
 
 ```stencil
 {% for line in string.comment|split:"\n" %}
@@ -188,3 +188,7 @@ Result on the caller side:
 L10n.welcomeTitle
 // ⚠️ 'welcomeTitle' is deprecated: Deprecated in 3.2
 ```
+
+A full, ready-to-use template based on SwiftGen's default `flat-swift5`
+with this deprecation block wired in is provided at
+[`Examples/swiftgen/flat-swift5.stencil`](Examples/swiftgen/flat-swift5.stencil).
