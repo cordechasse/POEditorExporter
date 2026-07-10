@@ -23,7 +23,7 @@ public struct FetchTranslationsCommand: AsyncParsableCommand {
     public static let configuration = CommandConfiguration(
         commandName: "export",
         abstract: "Export translations tool",
-        version: "2.0.1"
+        version: poeditorVersion
     )
 
     public init() {}
