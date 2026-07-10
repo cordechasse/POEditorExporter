@@ -4,18 +4,7 @@
 
 import Foundation
 
-class POEditorAPIHandler {
-    private let configuration: POEditorConfiguration
-
-    /// Constructor
-    /// - Parameters:
-    ///   - conbfiguration: the config
-    init(configuration: POEditorConfiguration) {
-        self.configuration = configuration
-    }
-}
-
-extension POEditorAPIHandler: LanguagesFetcher {
+extension POEditorRepository: Repository {
     /// Fetch the available languages asynchronisly
     /// - Returns: List of available languages
     func getLanguages() async throws -> [Language] {

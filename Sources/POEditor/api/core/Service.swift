@@ -15,10 +15,8 @@ public protocol Service {
 }
 
 extension Service {
-    /**
-     Retourne l'URLRequest du service à partir de ses paramètres internes
-     - Returns: un URLRequest
-     */
+    /// Retourne l'URLRequest du service à partir de ses paramètres internes
+    /// - Returns: un URLRequest
     public func asURLRequest() throws -> URLRequest {
         switch body {
             case .none:
@@ -55,15 +53,13 @@ extension Service {
         }
     }
 
-    /**
-     Retourne l'URLRequest à partir du path, de la méthode et des paramètres
-     - Parameters:
-       - api: l'API a à utiliser
-       - path: le path
-       - method: la méthode HTTP
-       - queryParameters: le dictionnaire de paramètres
-     - Returns: un URLRequest
-     */
+    /// Retourne l'URLRequest à partir du path, de la méthode et des paramètres
+    /// - Parameters:
+    ///   - api: l'API a à utiliser
+    ///   - path: le path
+    ///   - method: la méthode HTTP
+    ///   - queryParameters: le dictionnaire de paramètres
+    /// - Returns: un URLRequest
     private func _getURLRequest(path: String,
                                 method: HTTPMethod,
                                 queryParameters: QueryParameters?) throws -> URLRequest {
@@ -94,16 +90,14 @@ extension Service {
         return urlRequest
     }
 
-    /**
-     Retourne l'URLRequest à partir du path, de la méthode, des datas et contentType
-     - Parameters:
-       - api: l'API a à utiliser
-       - path: le path
-       - method: la méthode HTTP
-       - data: les données au format binaire
-       - contentType: le contentType
-     - Returns: un URLRequest
-     */
+    /// Retourne l'URLRequest à partir du path, de la méthode, des datas et contentType
+    /// - Parameters:
+    ///   - api: l'API a à utiliser
+    ///   - path: le path
+    ///   - method: la méthode HTTP
+    ///   - data: les données au format binaire
+    ///   - contentType: le contentType
+    /// - Returns: un URLRequest
     private func _getURLRequest(path: String,
                                 method: HTTPMethod,
                                 queryParameters: QueryParameters?,
@@ -116,16 +110,14 @@ extension Service {
         return urlRequest
     }
 
-    /**
-     Retourne l'URLRequest à partir du path, de la méthode, des datas et du multipartFormData
-     - Parameters:
-       - api: l'API a à utiliser
-       - path: le path
-       - method: la méthode HTTP
-       - body: les données au format binaire
-       - multipartFormData: les données MultipartFormData
-     - Returns: un URLRequest
-     */
+    /// Retourne l'URLRequest à partir du path, de la méthode, des datas et du multipartFormData
+    /// - Parameters:
+    ///   - api: l'API a à utiliser
+    ///   - path: le path
+    ///   - method: la méthode HTTP
+    ///   - body: les données au format binaire
+    ///   - multipartFormData: les données MultipartFormData
+    /// - Returns: un URLRequest
     private func _getURLRequest(path: String,
                                 method: HTTPMethod,
                                 queryParameters: QueryParameters?,
@@ -168,9 +160,7 @@ extension Service {
         return urlRequest
     }
 
-    /**
-     Le path qui sera affiché dans les logs
-     */
+    /// Le path qui sera affiché dans les logs
     var debugPath: String {
         let queryString = if let queryItems = queryParameters?.queryItems,
                              !queryItems.isEmpty {
@@ -183,9 +173,7 @@ extension Service {
         return "\(method.rawValue.uppercased()) \(path)\(queryString)"
     }
 
-    // ---------------------------
-    //			HELPERS
-    // ---------------------------
+    // MARK: Helpers
 
     /// Fetch les données sur le serveur en asynchrone
     /// - Returns : l'objet demandé

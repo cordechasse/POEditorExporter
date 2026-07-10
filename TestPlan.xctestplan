@@ -1,0 +1,24 @@
+{
+  "configurations" : [
+    {
+      "id" : "F53DFC42-7C05-4152-BEEA-B4B7D57F8EAA",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:",
+        "identifier" : "POEditorTests",
+        "name" : "POEditorTests"
+      }
+    }
+  ],
+  "version" : 1
+}

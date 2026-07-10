@@ -13,8 +13,11 @@ public struct FetchTranslationsCommand: AsyncParsableCommand {
     @Option(help: "POEditor project id")
     var project_id: String
 
-    @Option(help: "output directory path")
+    @Option(help: "Output directory path")
     var output: String
+
+    @Option(help: "API path")
+    var apiPath: String = "https://api.poeditor.com/v2"
 
     /// Configuration for ParsableCommand
     public static let configuration = CommandConfiguration(
@@ -33,11 +36,11 @@ public struct FetchTranslationsCommand: AsyncParsableCommand {
 
         let outputUrl = URL(fileURLWithPath: output, isDirectory: true)
 
-        let poEditorConfiguration = POEditorConfiguration(apiPath: "https://api.poeditor.com/v2", apiToken: token, projectId: project_id)
-        let apiHandler = POEditorAPIHandler(configuration: poEditorConfiguration)
+        let poEditorConfiguration = POEditorConfiguration(apiPath: apiPath, apiToken: token, projectId: project_id)
+        let repository = POEditorRepository(configuration: poEditorConfiguration)
 
-        // Get the languages liste
-        let languages = try await apiHandler.getLanguages()
+        // Get the languages list
+        let languages = try await repository.getLanguages()
 
         // Create a progressBar
         var progressBar = ProgressBar(count: languages.count)
@@ -59,7 +62,7 @@ public struct FetchTranslationsCommand: AsyncParsableCommand {
             for language in languages {
                 _ = group.addTaskUnlessCancelled {
                     do {
-                        let url = try await apiHandler.getTranslationFileURL(language: language.code, type: .appleStrings)
+                        let url = try await repository.getTranslationFileURL(language: language.code, type: .appleStrings)
 
                         let translationFileUrl = language.getTargetTranslationFile(from: outputUrl)
 
@@ -69,7 +72,7 @@ public struct FetchTranslationsCommand: AsyncParsableCommand {
                         }
 
                         // Download the file
-                        try await download(url: url, to: translationFileUrl)
+                        try await Self.download(url: url, to: translationFileUrl)
 
                         // Adds InfoPlist.strings by filtering NS and CS translations
                         if let allTranslations = NSDictionary(contentsOfFile: translationFileUrl.path) as? [String: Any] {
@@ -111,7 +114,7 @@ public struct FetchTranslationsCommand: AsyncParsableCommand {
         }
     }
 
-    private func download(url: URL, to: URL) async throws {
+    private static func download(url: URL, to: URL) async throws {
         let urlRequest = URLRequest(url: url)
         let tempURL = try await API.download(urlRequest: urlRequest)
 

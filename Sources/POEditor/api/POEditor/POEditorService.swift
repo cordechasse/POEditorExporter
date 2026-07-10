@@ -6,6 +6,7 @@ import Foundation
 
 enum POEditorService: Service {
     case getLanguages(configuration: POEditorConfiguration)
+    case getTerms(configuration: POEditorConfiguration, language: String)
     case export(configuration: POEditorConfiguration, language: String, type: ExportProjectType)
 
     var method: HTTPMethod {
@@ -13,6 +14,8 @@ enum POEditorService: Service {
             case .getLanguages:
                 .post
             case .export:
+                .post
+            case .getTerms:
                 .post
         }
     }
@@ -23,6 +26,8 @@ enum POEditorService: Service {
                 "\(configuration.apiPath)/languages/list"
             case let .export(configuration, _, _):
                 "\(configuration.apiPath)/projects/export"
+            case let .getTerms(configuration, _):
+                "\(configuration.apiPath)/terms/list"
         }
     }
 
@@ -42,6 +47,14 @@ enum POEditorService: Service {
                         URLQueryItem(name: "id", value: configuration.projectId),
                         URLQueryItem(name: "language", value: language),
                         URLQueryItem(name: "type", value: type.rawValue),
+                    ]
+                )
+            case let .getTerms(configuration, language):
+                .formData(
+                    values: [
+                        URLQueryItem(name: "api_token", value: configuration.apiToken),
+                        URLQueryItem(name: "id", value: configuration.projectId),
+                        URLQueryItem(name: "language", value: language),
                     ]
                 )
         }

@@ -10,4 +10,4 @@ struct Language {
     var code: String
 }
 
-extension Language: Codable {}
+extension Language: Decodable {}
