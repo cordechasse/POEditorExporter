@@ -25,4 +25,13 @@ extension POEditorRepository: Repository {
         let response: POEditorResponse<ExportProjectResult> = try await request.fetch()
         return response.result.url
     }
+
+    /// Fetch the terms with their translation, tags, comment for a given language.
+    /// - Parameter language: the language code
+    /// - Returns: the terms
+    func getTerms(language: String) async throws -> [Term] {
+        let request = POEditorService.getTerms(configuration: configuration, language: language)
+        let response: POEditorResponse<Terms> = try await request.fetch()
+        return response.result.terms
+    }
 }

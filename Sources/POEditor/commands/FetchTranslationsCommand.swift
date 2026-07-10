@@ -54,35 +54,29 @@ public struct FetchTranslationsCommand: AsyncParsableCommand {
         // Storage for failures
         let failureStore = FailureStore()
 
-        // Loop async on all the language to
-        // - get translation file URL
-        // - download the file
-        // - create the InfoPlist.strings
+        // Loop async on all languages: fetch terms + write .strings files
         await withTaskGroup(of: Void.self) { group in
             for language in languages {
                 _ = group.addTaskUnlessCancelled {
                     do {
-                        let url = try await repository.getTranslationFileURL(language: language.code, type: .appleStrings)
+                        let terms = try await repository.getTerms(language: language.code)
 
+                        let generator = StringsFileGenerator()
+
+                        // Localizable.strings avec métadonnées (tags, @deprecated, Fuzzy)
                         let translationFileUrl = language.getTargetTranslationFile(from: outputUrl)
+                        let localizableContent = generator.renderLocalizable(terms)
+                        try localizableContent.write(to: translationFileUrl, atomically: true, encoding: .utf8)
 
-                        // Delete any existing translationFile
-                        if FileManager.default.fileExists(atPath: translationFileUrl.path) {
-                            try FileManager.default.removeItem(at: translationFileUrl)
+                        // InfoPlist.strings : format minimal, filtre sur NS/CF
+                        let infoPlistTerms = terms.filter {
+                            $0.term.hasPrefix("NS") || $0.term.hasPrefix("CF")
                         }
-
-                        // Download the file
-                        try await Self.download(url: url, to: translationFileUrl)
-
-                        // Adds InfoPlist.strings by filtering NS and CS translations
-                        if let allTranslations = NSDictionary(contentsOfFile: translationFileUrl.path) as? [String: Any] {
-                            let infoPlistTranslations = allTranslations.filter { $0.key.starts(with: "NS") || $0.key.starts(with: "CF") }
-                            let nsDic = NSDictionary(dictionary: infoPlistTranslations)
-                            let str = nsDic.descriptionInStringsFileFormat
-
+                        if !infoPlistTerms.isEmpty {
                             let targetDirectory = language.getTargetDirectory(from: outputUrl)
-                            let infoPlistStringFile = targetDirectory.appendingPathComponent("InfoPlist.strings")
-                            try str.write(to: infoPlistStringFile, atomically: true, encoding: .utf8)
+                            let infoPlistFile = targetDirectory.appendingPathComponent("InfoPlist.strings")
+                            let infoPlistContent = generator.renderInfoPlist(infoPlistTerms)
+                            try infoPlistContent.write(to: infoPlistFile, atomically: true, encoding: .utf8)
                         }
                     }
                     catch {
@@ -112,14 +106,6 @@ public struct FetchTranslationsCommand: AsyncParsableCommand {
                 print("🏁 Export successfull")
             }
         }
-    }
-
-    private static func download(url: URL, to: URL) async throws {
-        let urlRequest = URLRequest(url: url)
-        let tempURL = try await API.download(urlRequest: urlRequest)
-
-        // on le copie à destination
-        try FileManager.default.moveItem(at: tempURL, to: to)
     }
 }
 
